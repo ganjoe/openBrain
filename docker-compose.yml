@@ -70,8 +70,10 @@ services:
       SUPABASE_SERVICE_KEY: ${SERVICE_ROLE_KEY}
       NEXT_PUBLIC_ENABLE_LOGS: "true"
       NEXT_ANALYTICS_BACKEND_PROVIDER: postgres
+    # Nur auf dem Server selbst: das Studio hat keine Anmeldung und fuehrt SQL als Admin aus.
+    # Vom Arbeitsplatz: ssh -L 3000:127.0.0.1:3000 <server>, dann http://localhost:3000
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
 
   # --- pg-meta for Studio ---
   meta:
